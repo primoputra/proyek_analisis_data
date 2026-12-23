@@ -69,6 +69,13 @@ def test_pola_jam(harian, per_jam):
     assert libur.max() == pytest.approx(139.6, abs=0.1)
 
 
+def test_rata_per_jam(harian, per_jam):
+    rata = od.rata_per_jam(per_jam, harian)
+    assert list(rata.columns) == ["jam", "rata"]
+    assert len(rata) == 24
+    assert rata.loc[rata["rata"].idxmax(), "jam"] == 17
+
+
 def test_saring_kombinasi(harian, per_jam):
     hasil = od.saring(harian, tahun=2012, jenis_hari="Hari libur", cuaca="Cerah")
     assert set(hasil["tahun"]) == {2012}

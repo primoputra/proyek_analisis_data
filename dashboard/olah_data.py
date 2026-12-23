@@ -81,9 +81,13 @@ def pola_jam(per_jam, harian_tersaring):
     return terpilih.groupby(["jenis_hari", "jam"], as_index=False)[["tetap", "sesekali", "total"]].mean()
 
 
+def rata_per_jam(per_jam, harian_tersaring):
+    return _jam_terpilih(per_jam, harian_tersaring).groupby("jam", as_index=False).agg(rata=("total", "mean"))
+
+
 def jam_tersibuk(per_jam, harian_tersaring):
-    rata = _jam_terpilih(per_jam, harian_tersaring).groupby("jam")["total"].mean()
-    return None if rata.empty else int(rata.idxmax())
+    rata = rata_per_jam(per_jam, harian_tersaring)
+    return None if rata.empty else int(rata.loc[rata["rata"].idxmax(), "jam"])
 
 
 def selisih_persen(baru, lama):

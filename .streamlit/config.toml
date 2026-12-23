@@ -1,6 +1,21 @@
 [theme]
-base = "light"
+font = "Plus Jakarta Sans:https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap, sans-serif"
+headingFont = "Plus Jakarta Sans:https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap, sans-serif"
+headingFontSizes = ["2.6rem", "1.6rem", "1.25rem"]
+headingFontWeights = [800, 700, 700]
+baseRadius = "medium"
+
+# Urutan chartCategoricalColors harus sama dengan WARNA di dashboard/dashboard.py.
+[theme.light]
 primaryColor = "#1E5AA8"
-backgroundColor = "#FFFFFF"
-secondaryBackgroundColor = "#F3F6FA"
+backgroundColor = "#F3F6F8"
+secondaryBackgroundColor = "#FFFFFF"
 textColor = "#1B2733"
+chartCategoricalColors = ["#257DE0", "#F47230", "#00B894", "#F2A600", "#EC4647", "#6A4CE2", "#8A96A3", "#1B2733"]
+
+[theme.dark]
+primaryColor = "#7DB2F0"
+backgroundColor = "#0E141A"
+secondaryBackgroundColor = "#1A222B"
+textColor = "#E6EBF0"
+chartCategoricalColors = ["#338CED", "#E76624", "#00A888", "#D28E05", "#E24D4F", "#9887EF", "#8C98A6", "#E6EBF0"]

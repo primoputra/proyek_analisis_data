@@ -37,6 +37,7 @@ proyek_analisis_data/
 ├── dashboard/
 │   ├── dashboard.py        # Tampilan dashboard Streamlit
 │   ├── olah_data.py        # Pengolahan data dashboard
+│   ├── gaya.css            # Gaya kartu dan panel
 │   └── main_data.csv       # Data bersih per jam
 ├── data/
 │   ├── day.csv             # Dataset harian
