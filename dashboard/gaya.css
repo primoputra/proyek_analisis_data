@@ -1,0 +1,46 @@
+/* Streamlit memasang color-scheme sesuai tema, jadi light-dark() ikut berganti dari menu tanpa rerun. */
+[class*="st-key-kartu_"] {
+    background: light-dark(#FFFFFF, #1A222B);
+    border: 1px solid light-dark(#DCE3E9, #2C3844);
+    border-radius: 16px;
+    padding: 1.25rem;
+}
+
+/* Panel ini sama di kedua tema. */
+.st-key-hero {
+    background: #0E3B4A;
+    border-radius: 20px;
+    padding: 2.25rem;
+}
+.st-key-hero :is(h1, p, [data-testid="stMetricValue"]) { color: #FFFFFF; }
+.st-key-hero :is([data-testid="stMetricLabel"] p, .st-key-catatan_hero p, .st-key-roda p) { color: #C9DDE3; }
+.st-key-hero [data-testid="stMetricValue"] { font-size: 1.75rem; font-weight: 700; }
+.st-key-hero .st-key-utama [data-testid="stMetricValue"] { font-size: 4.5rem; font-weight: 800; line-height: 1.1; }
+.st-key-roda p { text-align: center; }
+
+.st-key-saran {
+    background: light-dark(#E1EEF1, #132831);
+    border-radius: 16px;
+    padding: 1.5rem;
+}
+.st-key-saran [data-testid="stColumn"] + [data-testid="stColumn"] {
+    border-left: 1px solid light-dark(#A9C6CE, #35535E);
+    padding-left: 1rem;
+}
+.st-key-saran [data-testid="stColumn"] p:first-child { font-size: 1.75rem; font-weight: 800; line-height: 1.2; }
+
+/* Batas yang sama dengan saat Streamlit menumpuk kolom. */
+@media (max-width: 640px) {
+    h1 { font-size: 1.9rem !important; }
+    .st-key-hero { padding: 1.5rem 1.25rem; }
+    [class*="st-key-kartu_"] { padding: 1rem; }
+    /* Ukuran sentuh minimal untuk jari. */
+    .st-key-kartu_filter :is([role="radiogroup"] button, .stButton button) { min-height: 44px; }
+    /* Tanpa ini "Hujan/salju" terpotong. */
+    .st-key-cuaca button { padding-inline: 0.5rem; }
+    .st-key-saran [data-testid="stColumn"] + [data-testid="stColumn"] {
+        border-left: 0;
+        border-top: 1px solid light-dark(#A9C6CE, #35535E);
+        padding: 1rem 0 0;
+    }
+}
